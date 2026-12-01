@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วัคซีนเด็กไทยและผลข้างเคียง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ใจดี ชัด อ่านง่ายเหมือนใบแนะนำที่พยาบาลยื่นให้พ่อแม่
+   IDEA: หน้าเดียวจากสมุดสีชมพู สแกน QR แล้วอ่านบนมือถือได้ทันที
+   PICTURE: ปุ่มอายุขนาดใหญ่ กดแล้วเห็นวัคซีนของช่วงนั้นเป็นการ์ดเรียงลงมา
+   COLOUR and TYPE: พื้นขาว ตัวอักษรเข้ม ชมพูเฉพาะหัวข้อและปุ่ม แดงเฉพาะอาการอันตราย; Sarabun ตัวใหญ่ 19–20px
+   LAYOUT: คอลัมน์เดียวกว้างไม่เกิน 760px อ่านจากบนลงล่าง */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16110f);--ink:light-dark(#1d1a1b,#f5f1f2);--mute:light-dark(#5a5254,#c7bfc1);
+--pink:light-dark(#d6336c,#ff8fb3);--pinkS:light-dark(#fdeef3,#2c1c22);
+--card:light-dark(#ffffff,#1f1a1b);--line:light-dark(#e9dde1,#3a3033);
+--red:light-dark(#b3141f,#ff8a8f);--redS:light-dark(#fff0f1,#341517);--ok:light-dark(#0b7a6e,#5fd4c4);--okS:light-dark(#eaf7f5,#132a27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.75 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+@media(min-width:700px){body{font-size:20px}}
+main{max-width:760px;margin:0 auto;padding:0 20px 40px}
+h1,h2,h3{line-height:1.3;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,7vw,44px);font-weight:700}
+h2{font-size:clamp(27px,5.5vw,34px);font-weight:700;color:var(--pink);margin-bottom:14px}
+h3{font-size:24px;font-weight:700}
+p{margin:0 0 14px}
+section{padding:36px 0;border-top:1px solid var(--line)}
+header{padding:36px 0 28px}
+header p{font-size:1.08em;color:var(--mute);margin-top:12px}
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.jump a{display:flex;align-items:center;min-height:56px;padding:10px 16px;border-radius:14px;background:var(--pinkS);color:var(--ink);text-decoration:none;font-weight:600}
+.jump a.r{background:var(--redS);color:var(--red)}
+.ages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(min-width:560px){.ages{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ages button{min-height:64px;padding:8px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:19px;font-weight:700;line-height:1.25;cursor:pointer}
+.ages button small{display:block;font-weight:400;font-size:15px;color:var(--mute)}
+.ages button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.ages button[aria-pressed=true] small{color:#fff}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ok);outline-offset:3px}
+.now{margin:26px 0 12px;font-size:22px;font-weight:700}
+.extra{background:var(--pinkS);border-radius:14px;padding:12px 16px;margin-bottom:14px}
+.card{border:2px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;background:var(--card)}
+.card .for{color:var(--mute);margin:4px 0 14px}
+.card .k{font-weight:700;margin:0 0 4px}
+.card ul{margin:0 0 14px;padding-left:1.2em}.card li{margin:4px 0}
+.alert{background:var(--redS);border-radius:14px;padding:14px 16px}
+.alert .k{color:var(--red)}
+.alert p{margin:0}
+.note{color:var(--mute);font-size:.9em}
+label{display:block;font-weight:700;margin:0 0 8px}
+select{width:100%;min-height:58px;font-family:inherit;font-size:19px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.days button{min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:18px;font-weight:600;cursor:pointer}
+.days button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.result{border-radius:18px;padding:20px;background:var(--okS)}
+.result.bad{background:var(--redS)}
+.result .big{font-size:24px;font-weight:700;color:var(--ok);margin-bottom:6px}
+.result.bad .big{color:var(--red)}
+ol.care{padding:0;margin:0;list-style:none;counter-reset:c}
+ol.care li{counter-increment:c;position:relative;padding:0 0 18px 56px}
+ol.care li::before{content:counter(c);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--pink);color:#fff;font-weight:700;display:grid;place-items:center}
+ol.care b{display:block}
+#danger{background:var(--redS);border-radius:22px;padding:28px 22px;margin:36px 0 0;border:0}
+#danger h2{color:var(--red)}
+#danger ul{margin:0;padding-left:1.2em}#danger li{margin:0 0 12px}
+.call{display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;margin-top:20px;border-radius:16px;background:var(--red);color:#fff;font-size:26px;font-weight:700;text-decoration:none}
+.call span{font-size:18px;font-weight:600}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;min-height:56px;display:flex;align-items:center;padding:10px 0}
+details p{padding-bottom:6px}
+.share{text-align:center}
+#qr{display:inline-grid;place-items:center;background:#fff;padding:16px;border-radius:18px;border:2px solid var(--line);min-width:252px;min-height:252px}
+#qr img,#qr canvas{width:220px;height:220px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 24px;margin-top:16px;border-radius:14px;border:0;background:var(--pink);color:#fff;font-family:inherit;font-size:19px;font-weight:700;cursor:pointer}
+.url{word-break:break-all;color:var(--mute);font-size:16px;margin-top:10px}
+footer{font-size:16px;color:var(--mute)}footer ul{padding-left:1.2em}
+a{color:var(--pink)}
+@media(prefers-reduced-motion:no-preference){.card{animation:up .3s ease both}@keyframes up{from{opacity:0;transform:translateY(6px)}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <h1>วัคซีนเด็กไทย<br>ฉีดเมื่อไร หลังฉีดเป็นอะไรได้บ้าง</h1>
+ <p>คู่มือสั้น ๆ สำหรับพ่อแม่ อ่านจบในไม่กี่นาที</p>
+ <nav class="jump" aria-label="ไปยังหัวข้อ">
+  <a href="#schedule">ตารางวัคซีน</a>
+  <a href="#check">เช็กอาการ</a>
+  <a href="#care">ดูแลลูกหลังฉีด</a>
+  <a class="r" href="#danger">อาการอันตราย</a>
+ </nav>
+</header>
+
+<section id="schedule">
+ <h2>ลูกอายุเท่าไร?</h2>
+ <p>แตะอายุของลูก เพื่อดูวัคซีนที่ต้องได้รับและอาการหลังฉีด</p>
+ <div class="ages" id="ages" role="group" aria-label="เลือกอายุ"></div>
+ <p class="now" id="now" aria-live="polite"></p>
+ <div id="cards"></div>
+ <p class="note">ยึดวันนัดและชนิดวัคซีนตามที่เจ้าหน้าที่บันทึกในสมุดสีชมพูของลูกเป็นหลัก เพราะตารางอาจปรับทุกปี</p>
+</section>
+
+<section id="check">
+ <h2>ฉีดแล้ว อาการแบบนี้ปกติไหม?</h2>
+ <label for="vx">1. ลูกได้วัคซีนอะไร</label>
+ <select id="vx"></select>
+ <label id="dl" style="margin-top:18px">2. ฉีดมาแล้วกี่วัน</label>
+ <div class="days" id="days" role="group" aria-labelledby="dl"></div>
+ <div class="result" id="result" aria-live="polite"></div>
+</section>
+
+<section id="care">
+ <h2>ดูแลลูกหลังฉีด</h2>
+ <ol class="care">
+  <li><b>รอดูอาการ 30 นาที</b>อยู่ที่สถานพยาบาลก่อนกลับบ้าน</li>
+  <li><b>ปวดบวมตรงที่ฉีด</b>ใช้ผ้าชุบน้ำเย็นประคบเบา ๆ ไม่ต้องนวด ไม่ต้องทายา</li>
+  <li><b>มีไข้</b>เช็ดตัวด้วยน้ำธรรมดา ให้ดื่มนมหรือน้ำบ่อย ๆ ใส่เสื้อบาง ๆ</li>
+  <li><b>ยาลดไข้</b>ใช้พาราเซตามอลตามน้ำหนักลูก ตามฉลากหรือที่หมอ/เภสัชกรบอก ห้ามให้แอสไพริน</li>
+  <li><b>ตุ่มหนองที่ไหล่ซ้าย (BCG)</b>เป็นเรื่องปกติ ปล่อยไว้ อย่าบ่ง อย่าใส่ยา อย่าปิดแผล</li>
+  <li><b>มีอาการแปลก ๆ</b>จดเวลาที่เริ่มเป็น แล้วโทรบอก รพ.สต. หรือโรงพยาบาลที่ฉีด</li>
+ </ol>
+</section>
+
+<section id="danger">
+ <h2>รีบไปโรงพยาบาลทันที ถ้าลูก…</h2>
+ <ul>
+  <li>หายใจลำบาก ปากหรือหน้าบวม ผื่นขึ้นทั้งตัว</li>
+  <li>ชัก เกร็ง หรือกระตุก</li>
+  <li>ซึม ตัวอ่อนปวกเปียก ปลุกไม่ค่อยตื่น</li>
+  <li>ร้องไม่หยุดนานเกิน 3 ชั่วโมง</li>
+  <li>ไข้สูงเกิน 39 องศา หรือมีไข้เกิน 2 วัน<br><span class="note">ทารกอายุไม่ถึง 3 เดือนมีไข้ ให้ไปหาหมอเลย</span></li>
+  <li>หลังหยอดโรต้า: ร้องเป็นพัก ๆ ขาคู้ อาเจียนมาก หรืออุจจาระมีมูกเลือด</li>
+  <li>มีจุดเลือดออกตามตัว หรือฟกช้ำง่าย</li>
+ </ul>
+ <a class="call" href="tel:1669">โทร 1669 <span>ฉุกเฉิน</span></a>
+</section>
+
+<section id="faq">
+ <h2>คำถามที่พ่อแม่ถามบ่อย</h2>
+ <details><summary>ลูกเป็นหวัดนิดหน่อย ฉีดได้ไหม?</summary><p>ได้ ถ้าไม่มีไข้สูง ถ้าป่วยหนักให้เลื่อนไปก่อน เจ้าหน้าที่จะตรวจดูก่อนฉีดทุกครั้ง</p></details>
+ <details><summary>เลยวันนัดไปแล้ว ต้องเริ่มใหม่ไหม?</summary><p>ส่วนใหญ่ไม่ต้อง ฉีดต่อได้เลย แต่วัคซีนโรต้ามีอายุที่หยอดได้จำกัด ควรรีบไปพร้อมสมุดสีชมพู</p></details>
+ <details><summary>ฉีดหลายเข็มในวันเดียว อันตรายไหม?</summary><p>ไม่อันตราย ร่างกายเด็กรับได้ และทำให้ลูกได้รับการป้องกันเร็วขึ้น</p></details>
+ <details><summary>ทำไมฉีดคอตีบ-ไอกรนแล้วลูกไข้ขึ้น?</summary><p>วัคซีนชนิดที่ใช้ในโครงการฟรีทำให้มีไข้ได้บ่อย มักเป็นใน 1–2 วันแรกแล้วหายเอง</p></details>
+ <details><summary>วัคซีนทำให้เป็นออทิซึมจริงไหม?</summary><p>ไม่จริง มีการศึกษาในเด็กหลายล้านคนแล้ว ไม่พบความเกี่ยวข้อง</p></details>
+ <details><summary>มีวัคซีนฟรีใหม่ ๆ ไหม?</summary><p>ปี 2569 มีมติเพิ่มวัคซีนป้องกันปอดอักเสบนิวโมคอคคัส (PCV) และขยายวัคซีนไข้หวัดใหญ่ให้เด็กถึงอายุต่ำกว่า 5 ปี ถามรายละเอียดได้ที่ รพ.สต. ใกล้บ้าน</p></details>
+</section>
+
+<section class="share" id="share">
+ <h2>ส่งต่อให้พ่อแม่คนอื่น</h2>
+ <p>สแกน QR นี้ด้วยกล้องมือถือ เพื่อเปิดอ่านหน้านี้ได้ทันที</p>
+ <div id="qr" aria-label="QR code ลิงก์เว็บไซต์นี้"><span class="note">กำลังสร้าง QR…</span></div>
+ <div><button class="btn" type="button" id="copy">คัดลอกลิงก์</button></div>
+ <p class="url" id="url"></p>
+</section>
+
+<footer>
+ <p><b>ข้อมูลจาก</b></p>
+ <ul>
+  <li><a href="https://ddc.moph.go.th/">กรมควบคุมโรค กระทรวงสาธารณสุข</a></li>
+  <li><a href="https://www.pidst.or.th/">สมาคมโรคติดเชื้อในเด็กแห่งประเทศไทย</a></li>
+  <li><a href="https://www.bangkokbiznews.com/health/public-health/1203417">ข่าวนโยบายวัคซีนปี 2569 (ต.ค. 2568)</a></li>
+ </ul>
+ <p>หน้านี้เป็นความรู้ทั่วไป ไม่ใช่คำวินิจฉัยของแพทย์ ถ้าลูกมีโรคประจำตัวหรือมีอาการผิดปกติ ปรึกษาหมอ พยาบาล หรือเภสัชกร</p>
+</footer>
+</main>
+
+<script>
+{
+const H=location.hostname;
+const SITE=/^https?:$/.test(location.protocol)&&H&&!/claude|anthropic|usercontent|localhost/.test(H)?location.origin+location.pathname:'https://claude.ai/artifact/8Z9XqqRigBwhiHXMVC2KMn';
+const V={
+ bcg:{n:'บีซีจี (BCG)',d:'วัณโรค',se:['ตุ่มแดง แล้วเป็นตุ่มหนองเล็ก ๆ ที่ไหล่ซ้าย ใน 2–4 สัปดาห์','แผลหายเองเป็นแผลเป็นเล็ก ๆ ใน 2–3 เดือน'],go:'แผลบวมแดงลามกว้าง หรือมีก้อนใต้รักแร้โตมาก',
+  t:[[0,7,'จุดที่ฉีดอาจยังเรียบ ไม่มีอะไร เป็นเรื่องปกติ'],[8,60,'ช่วงนี้มักเห็นตุ่มแดงหรือตุ่มหนองที่ไหล่ซ้าย ปล่อยไว้ อย่าบ่ง อย่าใส่ยา'],[61,999,'แผลควรหายเหลือแผลเป็นเล็ก ๆ ถ้ายังบวมแดง ให้ไปตรวจ']]},
+ hb:{n:'ตับอักเสบบี',d:'ไวรัสตับอักเสบบี',se:['ปวดบวมตรงที่ฉีด','ไข้ต่ำ ๆ 1–2 วัน'],go:'หายใจลำบาก ผื่นขึ้นทั้งตัว (พบน้อยมาก)',
+  t:[[0,2,'อาจปวดบวมหรือไข้ต่ำได้ ดูแลตามอาการ'],[3,999,'อาการควรหายแล้ว ถ้ายังมีไข้ ให้พาไปตรวจ']]},
+ dtp:{n:'คอตีบ-บาดทะยัก-ไอกรน-ตับอักเสบบี-ฮิบ',d:'5 โรคในเข็มเดียว',se:['ไข้ ตัวร้อน มักเริ่มวันแรก','ปวดบวมแดง หรือเป็นก้อนแข็งตรงที่ฉีด','งอแง กินน้อยลง'],go:'ร้องไม่หยุดเกิน 3 ชั่วโมง ชัก หรือตัวอ่อนปวกเปียก',
+  t:[[0,2,'ช่วงนี้พบไข้ ปวดบวม และงอแงได้บ่อยที่สุด เช็ดตัว ให้ยาลดไข้ตามน้ำหนัก ประคบเย็น'],[3,14,'ไข้ควรลงแล้ว ก้อนแข็งตรงที่ฉีดค่อย ๆ ยุบเองในหลายสัปดาห์'],[15,999,'ไข้ที่เกิดใหม่ช่วงนี้ มักไม่เกี่ยวกับวัคซีน ควรหาสาเหตุอื่น']],bad:[0,3]},
+ opv:{n:'โปลิโอ ชนิดหยอด',d:'โปลิโอ',se:['ส่วนใหญ่ไม่มีอาการเลย'],go:'แขนขาอ่อนแรงทันที (พบน้อยมาก)',t:[[0,999,'ปกติไม่มีอาการ ถ้ามีแขนขาอ่อนแรง ให้ไปพบหมอ']]},
+ ipv:{n:'โปลิโอ ชนิดฉีด',d:'โปลิโอ',se:['ปวดบวมตรงที่ฉีด'],go:'หายใจลำบาก ผื่นขึ้นทั้งตัว (พบน้อยมาก)',t:[[0,2,'อาจปวดบวมเล็กน้อย'],[3,999,'อาการควรหายแล้ว']]},
+ rota:{n:'โรต้า ชนิดหยอด',d:'ท้องเสียรุนแรง',se:['ถ่ายเหลวเล็กน้อย','แหวะนม อาเจียนเล็กน้อย'],go:'ร้องเป็นพัก ๆ ขาคู้ อาเจียนมาก หรืออุจจาระมีมูกเลือด โดยเฉพาะใน 7 วันแรก',
+  t:[[0,7,'อาจถ่ายเหลวหรือแหวะนมได้ ให้นมตามปกติ และคอยสังเกตอาการด้านล่าง'],[8,999,'ท้องเสียช่วงนี้ มักมาจากสาเหตุอื่น']],bad:[0,7]},
+ mmr:{n:'หัด-คางทูม-หัดเยอรมัน',d:'หัด คางทูม หัดเยอรมัน',se:['ไข้และผื่นจาง ๆ มักเกิดช้า ประมาณ 5–12 วันหลังฉีด','แก้มหรือข้างหูบวมเล็กน้อย'],go:'ชัก หรือมีจุดเลือดออกตามตัว ฟกช้ำง่าย',
+  t:[[0,4,'ช่วงแรกมักยังไม่มีอาการ'],[5,12,'ช่วงนี้อาจมีไข้และผื่นจาง ๆ ไม่ติดต่อ หายเองใน 2–3 วัน'],[13,999,'ไข้หรือผื่นหลังจากนี้ ควรพาไปตรวจหาสาเหตุอื่น']],bad:[5,42]},
+ je:{n:'ไข้สมองอักเสบเจอี',d:'ไข้สมองอักเสบ',se:['ปวดบวมตรงที่ฉีด','ไข้ต่ำ ๆ งอแงเล็กน้อย'],go:'หายใจลำบาก ผื่นขึ้นทั้งตัว (พบน้อยมาก)',t:[[0,3,'อาจปวดบวมหรือไข้ต่ำได้'],[4,999,'อาการควรหายแล้ว']]},
+ flu:{n:'ไข้หวัดใหญ่',d:'ไข้หวัดใหญ่ (ฉีดปีละครั้ง)',se:['ปวดบวมตรงที่ฉีด','ไข้ต่ำ ปวดเมื่อย 1–2 วัน'],go:'หายใจลำบาก ผื่นขึ้นทั้งตัว (พบน้อยมาก)',t:[[0,2,'อาจไข้ต่ำ ปวดเมื่อยได้'],[3,999,'อาการควรหายแล้ว ถ้าไข้สูงไอมาก อาจติดเชื้ออื่น']]},
+ hpv:{n:'เอชพีวี (HPV)',d:'มะเร็งปากมดลูก',se:['ปวดแขน','ปวดหัว มึนงงเล็กน้อย'],go:'หายใจลำบาก ผื่นขึ้นทั้งตัว (พบน้อยมาก) • ถ้ารู้สึกจะเป็นลม ให้นั่งหรือนอนพักทันที',t:[[0,2,'อาจปวดแขนหรือปวดหัว หายเองใน 1–2 วัน'],[3,999,'อาการควรหายแล้ว']]},
+ dt:{n:'คอตีบ-บาดทะยัก (dT)',d:'คอตีบ บาดทะยัก',se:['ปวดบวมแขน ยกแขนลำบาก 1–2 วัน','ไข้ต่ำ ๆ'],go:'แขนบวมแดงร้อนมาก หรือหายใจลำบาก',t:[[0,3,'อาจปวดแขนบวมได้ ประคบเย็น'],[4,999,'อาการควรหายแล้ว']]}
+};
+const A=[
+ ['แรกเกิด','',['bcg','hb']],
+ ['1 เดือน','บางราย',['hb'],'ให้เฉพาะเด็กที่แม่มีเชื้อไวรัสตับอักเสบบี'],
+ ['2 เดือน','',['dtp','opv','rota']],
+ ['4 เดือน','',['dtp','opv','ipv','rota']],
+ ['6 เดือน','',['dtp','opv','rota','flu'],'โรต้าครั้งที่ 3 เฉพาะชนิดที่หยอด 3 ครั้ง • ไข้หวัดใหญ่ฉีดได้ตั้งแต่ 6 เดือน'],
+ ['9 เดือน','',['mmr']],
+ ['1 ปี','',['je']],
+ ['1 ปีครึ่ง','',['dtp','opv','mmr'],'เป็นเข็มกระตุ้น'],
+ ['2 ปีครึ่ง','',['je']],
+ ['4 ปี','',['dtp','opv'],'เป็นเข็มกระตุ้น'],
+ ['ป.5','เด็กหญิง',['hpv'],'ฉีดที่โรงเรียน'],
+ ['ป.6','',['dt'],'ฉีดที่โรงเรียน']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+let cur=0;try{cur=+localStorage.getItem('vxAge')||0}catch(e){}
+const card=k=>{const v=V[k];return `<article class="card"><h3>${esc(v.n)}</h3><p class="for">ป้องกัน ${esc(v.d)}</p><p class="k">อาการที่พบได้ หายเองได้</p><ul>${v.se.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><div class="alert"><p class="k">ไปหาหมอ ถ้า</p><p>${esc(v.go)}</p></div></article>`};
+function renderAges(){
+ $('ages').innerHTML=A.map((a,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cur}">${esc(a[0])}${a[1]?`<small>${esc(a[1])}</small>`:''}</button>`).join('');
+ const a=A[cur];
+ $('now').textContent=`อายุ ${a[0]}${a[1]?' ('+a[1]+')':''}: ${a[2].length} วัคซีน`;
+ $('cards').innerHTML=(a[3]?`<p class="extra">${esc(a[3])}</p>`:'')+a[2].map(card).join('');
+}
+$('ages').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;try{localStorage.setItem('vxAge',cur)}catch(e){}renderAges();$('now').scrollIntoView({block:'start'})});
+renderAges();
+
+$('vx').innerHTML=Object.keys(V).map(k=>`<option value="${k}">${esc(V[k].n)}</option>`).join('');
+const D=[[0,'วันนี้'],[1,'1 วัน'],[2,'2 วัน'],[3,'3 วัน'],[5,'4–6 วัน'],[7,'7 วัน'],[10,'8–12 วัน'],[14,'2 สัปดาห์'],[30,'1 เดือนขึ้นไป']];
+let day=0;
+$('days').innerHTML=D.map(([d,l])=>`<button type="button" data-d="${d}" aria-pressed="${d===day}">${esc(l)}</button>`).join('');
+function check(){
+ const v=V[$('vx').value],t=v.t.find(r=>day>=r[0]&&day<=r[1])||v.t[v.t.length-1];
+ const bad=v.bad&&day>=v.bad[0]&&day<=v.bad[1];
+ const r=$('result');r.className='result'+(bad?' bad':'');
+ r.innerHTML=`<p class="big">${bad?'ช่วงนี้ต้องคอยสังเกต':'ช่วงนี้มักพบได้'}</p><p>${esc(t[2])}</p>${bad?`<p><b>ไปโรงพยาบาลทันที ถ้า</b> ${esc(v.go)}</p>`:''}<p class="note" style="margin:0">ทุกช่วงเวลา: หายใจลำบาก ชัก ซึมมาก หรือไข้สูงเกิน 39 องศา ให้ไปโรงพยาบาลหรือโทร 1669</p>`;
+}
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.d;$('days').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));check()});
+$('vx').addEventListener('change',check);
+check();
+
+$('url').textContent=SITE;
+$('copy').addEventListener('click',async()=>{const b=$('copy');try{await navigator.clipboard.writeText(SITE);b.textContent='คัดลอกแล้ว'}catch(e){b.textContent='กดค้างที่ลิงก์ด้านล่างเพื่อคัดลอก'}setTimeout(()=>b.textContent='คัดลอกลิงก์',2500)});
+const s=document.createElement('script');
+s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+s.onload=()=>{const q=$('qr');q.innerHTML='';new QRCode(q,{text:SITE,width:440,height:440,colorDark:'#1d1a1b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})};
+s.onerror=()=>{$('qr').innerHTML='<span class="note">สร้าง QR ไม่ได้ ใช้ลิงก์ด้านล่างแทน</span>'};
+document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
